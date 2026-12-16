@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit designového systému – pozvánky</title>
+<style>
+  @font-face{font-family:"SKODA Next";font-weight:300;src:url("assets/fonts/SKODANextW01-Light.woff2") format("woff2")}
+  @font-face{font-family:"SKODA Next";font-weight:400;src:url("assets/fonts/SKODANextW01-Regular.woff2") format("woff2")}
+  @font-face{font-family:"SKODA Next";font-weight:700;src:url("assets/fonts/SKODANextW01-Bold.woff2") format("woff2")}
+  :root{
+    --emerald:#0E3A2F; --electric:#78FAAE; --white:#FFFFFF; --black:#000000;
+    --grey:#6F797A; --light-grey:#CACECF; --amber:#F7B046; --red:#F15252;
+    --bg:#F3F5F5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"SKODA Next",Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--emerald);line-height:1.55}
+  header{background:var(--emerald);color:var(--white);padding:48px 24px 40px}
+  .wrap{max-width:960px;margin:0 auto}
+  header p.k{display:inline-block;background:var(--electric);color:var(--emerald);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:4px;margin-bottom:16px}
+  h1{font-weight:300;font-size:clamp(32px,6vw,48px);line-height:1.1;margin-bottom:12px}
+  header p.s{color:var(--light-grey);max-width:60ch}
+  main{padding:32px 24px 64px}
+  h2{font-weight:700;font-size:22px;margin:40px 0 16px}
+  h3{font-size:16px;font-weight:700;margin-bottom:6px}
+  .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .tile{background:var(--white);border-radius:8px;padding:16px 18px;border:1px solid var(--light-grey)}
+  .tile b{display:block;font-size:30px;font-weight:300;line-height:1.1}
+  .tile span{font-size:13px;color:#4b5557}
+  .tile.big{background:var(--emerald);color:var(--white);border-color:var(--emerald)}
+  .tile.big span{color:var(--light-grey)}
+  .tile.big b{color:var(--electric)}
+  .bar{height:6px;background:var(--light-grey);border-radius:3px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--emerald)}
+  .card{background:var(--white);border:1px solid var(--light-grey);border-radius:8px;padding:20px 22px;margin-bottom:14px;border-left-width:6px}
+  .card.hi{border-left-color:var(--red)} .card.mid{border-left-color:var(--amber)} .card.ok{border-left-color:var(--electric)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:3px;margin-bottom:8px;margin-right:6px}
+  .t-hi{background:var(--red);color:var(--black)} .t-mid{background:var(--amber);color:var(--black)} .t-ok{background:var(--electric);color:var(--emerald)}
+  .card p{margin-bottom:8px}
+  .card p.fix{background:var(--bg);border-radius:4px;padding:8px 12px;font-size:15px}
+  code{font-family:Consolas,"Courier New",monospace;font-size:.88em;background:var(--bg);padding:1px 5px;border-radius:3px}
+  pre{background:var(--emerald);color:var(--white);border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:8px 0}
+  pre code{background:none;padding:0;color:inherit}
+  .tw{overflow-x:auto;background:var(--white);border:1px solid var(--light-grey);border-radius:8px}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--light-grey);vertical-align:top}
+  th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--bg)}
+  tr:last-child td{border-bottom:0}
+  ol.act{padding-left:22px} ol.act li{margin-bottom:8px}
+  footer{font-size:13px;color:#4b5557;margin-top:40px}
+  @media print{header{background:#fff;color:#000;border-bottom:2px solid #0E3A2F}.card,.tile{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="k">Zpětná vazba</p>
+  <h1>Audit designového systému pozvánek</h1>
+  <p class="s">Prověřeno: <code style="background:rgba(255,255,255,.12);color:#fff">vánoční-vecirek.html</code> (šablona), <code style="background:rgba(255,255,255,.12);color:#fff">assets.md</code> a <code style="background:rgba(255,255,255,.12);color:#fff">CLAUDE.md</code>. Datum auditu: 16. 12. 2026.</p>
+</div></header>
+
+<main><div class="wrap">
+
+<h2 style="margin-top:0">Souhrn</h2>
+<div class="score">
+  <div class="tile big"><b>66 / 100</b><span>Celkové skóre</span></div>
+  <div class="tile"><b>18 / 20</b><span>Soulad s brandem</span><div class="bar"><i style="width:90%"></i></div></div>
+  <div class="tile"><b>10 / 20</b><span>Pokrytí tokeny</span><div class="bar"><i style="width:50%"></i></div></div>
+  <div class="tile"><b>13 / 20</b><span>Úplnost komponent</span><div class="bar"><i style="width:65%"></i></div></div>
+  <div class="tile"><b>15 / 20</b><span>Přístupnost</span><div class="bar"><i style="width:75%"></i></div></div>
+  <div class="tile"><b>10 / 20</b><span>Přenositelnost a robustnost</span><div class="bar"><i style="width:50%"></i></div></div>
+</div>
+<p style="margin-top:14px">Vizuální a brandová stránka je silná: barvy, font i logo odpovídají <code>assets.md</code>. Slabší je technické pozadí: pravidla si navzájem odporují (soubor × fonty a logo), šablona nefunguje bez JavaScriptu a kalendářový soubor <code>.ics</code> má drobné chyby. Skóre je moje orientační hodnocení, ne měřená metrika.</p>
+
+<h2>Co je v pořádku</h2>
+<div class="card ok">
+  <span class="tag t-ok">V pořádku</span>
+  <p>Všech 6 barev v <code>:root</code> přesně odpovídá <code>assets.md</code> (Emerald #0E3A2F, Electric #78FAAE, White, Black, Grey, Light Grey). Fonty ŠKODA Next jsou deklarované ve vahách 300 / 400 / 700 se správnou záložní řadou. Logo je White SVG ze složky <code>assets/logo/</code> s <code>alt="Škoda X"</code> a kolem něj je dost volného místa.</p>
+  <p>Kontrast textu na Emerald pozadí (spočítáno podle WCAG): bílá <b>12,6 : 1</b>, Electric <b>9,7 : 1</b>, Light Grey <b>8,0 : 1</b>. Vše výrazně nad hranicí AA (4,5 : 1). Na šířce 360 px nepřetéká nic do stran, den v týdnu (pondělí 21. 12. 2026) je správně.</p>
+</div>
+
+<h2>Nálezy a doporučení</h2>
+
+<div class="card hi">
+  <span class="tag t-hi">Vysoká priorita</span><h3>1. Pravidla si odporují: „samostatný soubor“ × fonty a logo vedle HTML</h3>
+  <p><code>CLAUDE.md</code> říká: žádné externí fonty ani obrázky, aby šel soubor poslat e-mailem. <code>assets.md</code> ale říká: font i logo dodávej jako soubory vedle HTML a nevkládej je jako base64. Šablona se řídí <code>assets.md</code>, takže po odeslání samotného HTML příjemce uvidí Arial místo ŠKODA Next a rozbité logo (zobrazí se jen alt text).</p>
+  <p class="fix"><b>Doporučení:</b> rozhodnout jedno pravidlo. Buď posílat pozvánku jako ZIP (HTML + složka <code>assets</code>), nebo pro odesílání vyrábět variantu s vloženým logem (SVG inline) a fontem. Pravidlo pak sjednotit v obou souborech.</p>
+</div>
+
+<div class="card hi">
+  <span class="tag t-hi">Vysoká priorita</span><h3>2. Bez JavaScriptu je pozvánka prázdná</h3>
+  <p>Veškerý text (nadpis, termín, místo, dress code, poznámka) se do stránky vkládá skriptem z bloku <code>EVENT</code>. Náhled v e-mailu, Quick Look, chytré telefony nebo firemní filtry, které skripty vypínají, zobrazí jen logo a tlačítka bez textu.</p>
+  <p class="fix"><b>Doporučení:</b> přidat <code>&lt;noscript&gt;</code> se základními údaji, nebo údaje po úpravě <code>EVENT</code> vygenerovat přímo do HTML (skript ponechat jen pro kalendář). Minimálně vědět, že pozvánku je potřeba otevírat v prohlížeči.</p>
+</div>
+
+<div class="card mid">
+  <span class="tag t-mid">Střední</span><h3>3. Tokeny: pokryté jsou jen barvy</h3>
+  <p>V <code>:root</code> je 6 barevných tokenů, ale žádné pro mezery, velikosti písma, zaoblení, stíny ani animace. V CSS jsou natvrdo hodnoty mezer 12 / 18 / 22 / 24 / 32 / 36 / 40 / 44 / 48 / 56 px (bez zjevné škály), velikosti písma 12 / 15 / 18 / 20 px a zaoblení 4 a 8 px. Tokeny <code>--grey</code> a <code>--black</code> se nikde nepoužívají.</p>
+  <pre><code>:root{
+  --space-1:8px; --space-2:16px; --space-3:24px; --space-4:32px; --space-5:48px;
+  --radius-sm:4px; --radius-md:8px;
+  --fs-label:12px; --fs-body:16px; --fs-lead:18px; --fs-value:20px;
+  --ease:.15s;
+}</code></pre>
+</div>
+
+<div class="card mid">
+  <span class="tag t-mid">Střední</span><h3>4. Tisk: natvrdo zapsané barvy a přebarvené logo</h3>
+  <table style="margin:6px 0 10px"><tr><th>Kategorie</th><th>Nálezy v šabloně</th></tr>
+  <tr><td>Barvy (hex)</td><td>7× natvrdo v bloku <code>@media print</code>: <code>#fff</code>, <code>#000</code>, <code>#333</code>, 3× <code>#0E3A2F</code>. Barva <code>#333</code> není v brandu.</td></tr>
+  <tr><td>Barvy (rgba)</td><td>3× průhlednost odvozená od brandové barvy (<code>rgba(120,250,174,.45)</code>, 2× <code>rgba(255,255,255,.2)</code>), bez tokenu.</td></tr></table>
+  <p>Logo se pro tisk přebarvuje filtrem <code>invert(1)</code>. <code>assets.md</code> přitom zakazuje logo přebarvovat a předepisuje pro světlé pozadí variantu Emerald Green nebo Black.</p>
+  <p class="fix"><b>Doporučení:</b> v tisku logo vyměnit za <code>Skoda_X_Logo_RGB_Black.svg</code> (např. dva <code>&lt;img&gt;</code> přepínané přes <code>display</code>), šedé <code>#333</code> nahradit <code>var(--black)</code> a opakované hodnoty převést na tokeny.</p>
+</div>
+
+<div class="card mid">
+  <span class="tag t-mid">Střední</span><h3>5. Kalendář (.ics): chybějící časová zóna a neescapované znaky</h3>
+  <p>Řádky <code>DTSTART;TZID=Europe/Prague</code> nemají v souboru definici <code>VTIMEZONE</code>; Outlook a některé aplikace s tím mají potíže. <code>LOCATION</code> obsahuje čárky („HOLKA, Karlín, Praha“), které se podle RFC 5545 mají zapisovat jako <code>\,</code>. Totéž platí pro <code>SUMMARY</code>. Stažení se navíc spouští hned po <code>click()</code> a následně se okamžitě volá <code>revokeObjectURL</code>.</p>
+  <p class="fix"><b>Doporučení:</b> použít plovoucí čas (bez TZID) nebo přidat <code>VTIMEZONE</code>; texty projít funkcí <code>esc = s =&gt; s.replace(/[\\;,]/g, "\\$&amp;")</code>; <code>revokeObjectURL</code> odložit přes <code>setTimeout</code>. Neověřoval jsem to v konkrétním kalendáři, jde o kontrolu podle specifikace.</p>
+</div>
+
+<div class="card mid">
+  <span class="tag t-mid">Střední</span><h3>6. Volitelná pole se v zobrazení neřídí pravidlem „chybí = vynech“</h3>
+  <p>Pole <code>end</code> se použije jen v kalendáři, na pozvánce se konec neukáže. Prázdný <code>dressCode</code> by vykreslil řádek s prázdnou hodnotou. <code>CLAUDE.md</code> přitom říká, že chybějící údaje se mají vynechat. Navíc <code>CLAUDE.md</code> zmiňuje pole <code>emoji</code>, které v <code>EVENT</code> neexistuje.</p>
+  <p class="fix"><b>Doporučení:</b> řádky filtrovat (<code>rows.filter(r =&gt; r[1])</code>), u <code>end</code> zobrazit „19:00–23:00“ a v <code>CLAUDE.md</code> upravit seznam polí podle skutečnosti.</p>
+</div>
+
+<div class="card mid">
+  <span class="tag t-mid">Střední</span><h3>7. Přístupnost: sémantika a pohyb</h3>
+  <p>Řádky s údaji jsou <code>div</code> s <code>&lt;small&gt;</code> (popisek) a <code>&lt;strong&gt;</code> (hodnota), což čtečkám obrazovky nic neříká. Tlačítko se při najetí posouvá (<code>translateY</code>) bez ohledu na nastavení <code>prefers-reduced-motion</code>. Chybí stav <code>:active</code>. Naopak dobře je vyřešen <code>:focus-visible</code> a velikost tlačítek (cca 47 px na výšku).</p>
+  <pre><code>&lt;dl class="details"&gt;
+  &lt;div class="row"&gt;&lt;dt&gt;Kdy&lt;/dt&gt;&lt;dd&gt;pondělí 21. 12. 2026&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;
+@media (prefers-reduced-motion:reduce){ .btn{transition:none} .btn:hover{transform:none} }</code></pre>
+</div>
+
+<div class="card mid">
+  <span class="tag t-mid">Nízká</span><h3>8. Pojmenování tříd</h3>
+  <p>Varianty tlačítek jsou zapsané jako <code>.btn.primary</code> a <code>.btn.ghost</code>, popisky a hodnoty se stylují přes tagy (<code>.row small</code>, <code>.row strong</code>). Doporučuji jednotný vzor, např. <code>.btn--primary</code>, <code>.btn--ghost</code>, <code>.row__label</code>, <code>.row__value</code>. Změna je čistě kosmetická, ale usnadní rozšiřování šablony.</p>
+</div>
+
+<h2>Úplnost komponent</h2>
+<div class="tw"><table>
+<tr><th>Komponenta</th><th>Varianty</th><th>Stavy</th><th>Dokumentace</th><th>Skóre</th></tr>
+<tr><td>Tlačítko</td><td>✅ primary, ghost</td><td>⚠️ hover a focus; chybí active</td><td>❌ jen v kódu</td><td>6 / 10</td></tr>
+<tr><td>Štítek (kicker)</td><td>⚠️ jedna varianta</td><td>— nepotřebuje</td><td>❌</td><td>6 / 10</td></tr>
+<tr><td>Řádek s údajem</td><td>⚠️ jedna varianta</td><td>— nepotřebuje</td><td>❌</td><td>5 / 10</td></tr>
+<tr><td>Karta pozvánky</td><td>⚠️ jen tmavá</td><td>✅ mobil i tisk</td><td>⚠️ částečně v <code>CLAUDE.md</code></td><td>7 / 10</td></tr>
+</table></div>
+
+<h2>Prioritní kroky</h2>
+<ol class="act">
+  <li>Rozhodnout, jak se pozvánka odesílá (ZIP, nebo varianta s vloženým logem a fontem), a sjednotit <code>CLAUDE.md</code> s <code>assets.md</code>.</li>
+  <li>Přidat <code>&lt;noscript&gt;</code> záložní text, aby pozvánka nebyla bez skriptu prázdná.</li>
+  <li>Opravit tisk (Black logo místo <code>invert</code>, tokeny místo <code>#333</code> a dalších hex hodnot) a doplnit tokeny pro mezery, písmo a zaoblení.</li>
+</ol>
+
+<h2>Co jsem neověřil</h2>
+<p>V náhledu prohlížeče se fonty ŠKODA Next nenačetly (stav „error“, logo se načetlo). Náhled jen zobrazuje statický snímek souboru mimo složku projektu, takže neumím říct, zda je chyba v cestě, nebo v omezení náhledu. Zkontroluj prosím otevření souboru přímo v Chrome nebo Edge. Dále jsem netestoval import <code>.ics</code> v Outlooku ani vzhled tisku.</p>
+
+<footer>Vytvořeno nástrojem Claude jako zpětná vazba k pozvánkám. Původní soubory jsem neměnil.</footer>
+</div></main>
+</body>
+</html>
