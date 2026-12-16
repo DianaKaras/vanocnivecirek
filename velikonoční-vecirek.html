@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pozvánka</title>
+<style>
+  /* ŠKODA Next – soubory leží ve složce assets/fonts vedle tohoto HTML */
+  @font-face{font-family:"SKODA Next";font-weight:300;font-style:normal;src:url("assets/fonts/SKODANextW01-Light.woff2") format("woff2")}
+  @font-face{font-family:"SKODA Next";font-weight:400;font-style:normal;src:url("assets/fonts/SKODANextW01-Regular.woff2") format("woff2")}
+  @font-face{font-family:"SKODA Next";font-weight:700;font-style:normal;src:url("assets/fonts/SKODANextW01-Bold.woff2") format("woff2")}
+
+  :root{
+    --emerald:#0E3A2F; --electric:#78FAAE; --white:#FFFFFF; --black:#000000;
+    --grey:#6F797A; --light-grey:#CACECF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:32px 16px;
+    font-family:"SKODA Next",Arial,"Helvetica Neue",Helvetica,sans-serif;
+    font-weight:400; color:var(--white); background:var(--emerald);
+  }
+  .card{
+    width:100%; max-width:600px; padding:48px 44px 40px;
+    border:1px solid rgba(120,250,174,.45); border-radius:8px;
+  }
+  .logo{display:block;height:34px;width:auto;margin-bottom:56px}
+  .kicker{
+    display:inline-block; padding:6px 12px; margin-bottom:20px;
+    background:var(--electric); color:var(--emerald); border-radius:4px;
+    font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  }
+  h1{font-weight:300;font-size:clamp(38px,9vw,60px);line-height:1.05;margin-bottom:18px}
+  .lead{font-size:18px;line-height:1.5;color:var(--light-grey);margin-bottom:40px;max-width:46ch}
+
+  .details{border-top:1px solid rgba(255,255,255,.2);margin-bottom:36px}
+  .row{display:flex;gap:24px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.2);align-items:baseline}
+  .row small{
+    flex:none;width:110px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--electric);font-weight:700;
+  }
+  .row strong{font-size:20px;font-weight:400}
+
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:14px 26px;border-radius:4px;font:inherit;font-size:15px;font-weight:700;
+    text-decoration:none;cursor:pointer;border:2px solid var(--electric);
+    transition:transform .15s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--electric);color:var(--emerald)}
+  .btn.ghost{background:transparent;color:var(--electric)}
+  .btn:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+  .note{margin-top:32px;font-size:15px;color:var(--light-grey)}
+  @media (max-width:480px){
+    .card{padding:32px 22px}
+    .row{flex-direction:column;gap:4px}
+    .row small{width:auto}
+  }
+  @media print{
+    body{background:#fff;color:#000}
+    .card{border-color:#0E3A2F}
+    .logo{filter:invert(1)}
+    .lead,.note{color:#333}
+    .btns{display:none}
+    .row small{color:#0E3A2F}
+    .kicker{border:1px solid #0E3A2F}
+  }
+</style>
+</head>
+<body>
+
+<main class="card">
+  <img class="logo" src="assets/logo/Skoda_X_Logo_RGB_White.svg" alt="Škoda X">
+  <p class="kicker" id="kicker"></p>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+
+  <section class="details" id="details"></section>
+
+  <div class="btns">
+    <a class="btn primary" id="rsvp" href="#">Potvrdit účast</a>
+    <button class="btn ghost" id="ics" type="button">Přidat do kalendáře</button>
+  </div>
+  <p class="note" id="note"></p>
+</main>
+
+<script>
+/* =====================================================================
+   NASTAVENÍ AKCE – stačí upravit jen tento blok.
+   Soubor pak ulož pod názvem akce (např. letní-piknik.html).
+   ===================================================================== */
+const EVENT = {
+  kicker:    "Jste srdečně zváni",
+  title:     "Velikonoční večírek",
+  lead:      "Přijďte si s námi užít jarní atmosféru, dobré jídlo a skvělou společnost.",
+  date:      "2027-03-26",          // RRRR-MM-DD
+  start:     "16:00",               // HH:MM
+  end:       "",                    // volitelné, prázdné = 4 h po začátku v kalendáři
+  place:     "U Dvou kohoutů",
+  area:      "",
+  dressCode: "",
+  note:      "Těšíme se na vás!",
+  rsvpEmail: "diana.karasova@skoda-x.cz",   // kam půjde potvrzení účasti
+  rsvpLabel: "Potvrdit účast"
+};
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const [Y,M,D] = EVENT.date.split("-").map(Number);
+const dt = new Date(Y, M-1, D);
+const weekday = dt.toLocaleDateString("cs-CZ",{weekday:"long"});
+const dateTxt = `${weekday} ${D}. ${M}. ${Y}`;
+
+document.title = `Pozvánka – ${EVENT.title}`;
+$("kicker").textContent = EVENT.kicker;
+$("title").textContent  = EVENT.title;
+$("lead").textContent   = EVENT.lead;
+$("note").textContent   = EVENT.note;
+
+const rows = [
+  ["Kdy", dateTxt],
+  ["Začátek", EVENT.start],
+  ["Kde", EVENT.area ? `${EVENT.place}, ${EVENT.area}` : EVENT.place],
+  ["Dress code", EVENT.dressCode]
+].filter(r => r[1]);
+$("details").innerHTML = rows.map(() =>
+  `<div class="row"><small></small><strong></strong></div>`).join("");
+document.querySelectorAll("#details .row").forEach((el,i)=>{
+  el.querySelector("small").textContent  = rows[i][0];
+  el.querySelector("strong").textContent = rows[i][1];
+});
+
+/* RSVP */
+const rsvp = $("rsvp");
+rsvp.textContent = EVENT.rsvpLabel;
+if (EVENT.rsvpEmail) {
+  rsvp.href = `mailto:${EVENT.rsvpEmail}?subject=${encodeURIComponent("Potvrzení účasti – " + EVENT.title)}`;
+} else { rsvp.style.display = "none"; }
+
+/* Kalendář (.ics) */
+$("ics").addEventListener("click", () => {
+  const p = n => String(n).padStart(2,"0");
+  const stamp = (d,t) => `${d.replace(/-/g,"")}T${t.replace(":","")}00`;
+  const [sh,sm] = EVENT.start.split(":").map(Number);
+  let endStamp;
+  if (EVENT.end) endStamp = stamp(EVENT.date, EVENT.end);
+  else {
+    const e = new Date(Y, M-1, D, sh+4, sm);
+    endStamp = `${e.getFullYear()}${p(e.getMonth()+1)}${p(e.getDate())}T${p(e.getHours())}${p(e.getMinutes())}00`;
+  }
+  const ics = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pozvanka//CS","BEGIN:VEVENT",
+    `UID:${EVENT.date}-${Date.now()}@pozvanka`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").split(".")[0]}Z`,
+    `DTSTART;TZID=Europe/Prague:${stamp(EVENT.date, EVENT.start)}`,
+    `DTEND;TZID=Europe/Prague:${endStamp}`,
+    `SUMMARY:${EVENT.title}`,
+    `LOCATION:${EVENT.place}${EVENT.area ? ", " + EVENT.area : ""}`,
+    `DESCRIPTION:${EVENT.dressCode ? "Dress code: " + EVENT.dressCode : EVENT.title}`,
+    "END:VEVENT","END:VCALENDAR"
+  ].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download = "pozvanka.ics";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>
