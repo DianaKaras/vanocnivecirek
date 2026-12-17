@@ -5,30 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pozvánka</title>
 <style>
-  /* ŠKODA Next – soubory leží ve složce assets/fonts vedle tohoto HTML */
-  @font-face{font-family:"SKODA Next";font-weight:300;font-style:normal;src:url("assets/fonts/SKODANextW01-Light.woff2") format("woff2")}
-  @font-face{font-family:"SKODA Next";font-weight:400;font-style:normal;src:url("assets/fonts/SKODANextW01-Regular.woff2") format("woff2")}
-  @font-face{font-family:"SKODA Next";font-weight:700;font-style:normal;src:url("assets/fonts/SKODANextW01-Bold.woff2") format("woff2")}
-
   :root{
-    --emerald:#0E3A2F; --electric:#78FAAE; --white:#FFFFFF; --black:#000000;
-    --grey:#6F797A; --light-grey:#CACECF;
+    --emerald:#1B5FA8; --electric:#FFD23F; --white:#FFFFFF; --black:#000000;
+    --grey:#6F797A; --light-grey:#E6F0FA; --pink:#FF6FA5;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     min-height:100vh; display:flex; align-items:center; justify-content:center;
     padding:32px 16px;
-    font-family:"SKODA Next",Arial,"Helvetica Neue",Helvetica,sans-serif;
-    font-weight:400; color:var(--white); background:var(--emerald);
+    font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+    font-weight:400; color:var(--white); background:linear-gradient(160deg,#1B5FA8 0%,#2E8BD8 60%,#4FC3F7 100%);
   }
   .card{
     width:100%; max-width:600px; padding:48px 44px 40px;
-    border:1px solid rgba(120,250,174,.45); border-radius:8px;
+    border:3px dashed rgba(255,210,63,.8); border-radius:24px;
   }
-  .logo{display:block;height:34px;width:auto;margin-bottom:56px}
+  .balloons{font-size:44px;margin-bottom:20px;letter-spacing:.1em}
   .kicker{
     display:inline-block; padding:6px 12px; margin-bottom:20px;
-    background:var(--electric); color:var(--emerald); border-radius:4px;
+    background:var(--electric); color:var(--emerald); border-radius:999px;
     font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
   }
   h1{font-weight:300;font-size:clamp(38px,9vw,60px);line-height:1.05;margin-bottom:18px}
@@ -60,19 +55,18 @@
   }
   @media print{
     body{background:#fff;color:#000}
-    .card{border-color:#0E3A2F}
-    .logo{filter:invert(1)}
+    .card{border-color:#1B5FA8}
     .lead,.note{color:#333}
     .btns{display:none}
-    .row small{color:#0E3A2F}
-    .kicker{border:1px solid #0E3A2F}
+    .row small{color:#1B5FA8}
+    .kicker{border:1px solid #1B5FA8}
   }
 </style>
 </head>
 <body>
 
 <main class="card">
-  <img class="logo" src="assets/logo/Skoda_X_Logo_RGB_White.svg" alt="Škoda X">
+  <div class="balloons" aria-hidden="true">🎈🎪🎠🍦</div>
   <p class="kicker" id="kicker"></p>
   <h1 id="title"></h1>
   <p class="lead" id="lead"></p>
@@ -93,14 +87,14 @@
    ===================================================================== */
 const EVENT = {
   kicker:    "Jste srdečně zváni",
-  title:     "Vánoční večírek",
-  lead:      "Přijďte si s námi užít předvánoční atmosféru, dobré jídlo a skvělou společnost.",
-  date:      "2026-12-21",          // RRRR-MM-DD
-  start:     "19:00",               // HH:MM
+  title:     "Den dětí",
+  lead:      "Zveme vás na oslavu Dne dětí. Přijďte si s námi užít odpoledne plné radosti.",
+  date:      "2027-06-01",          // RRRR-MM-DD
+  start:     "14:00",               // HH:MM
   end:       "",                    // volitelné, prázdné = 4 h po začátku v kalendáři
-  place:     "HOLKA",
-  area:      "Karlín, Praha",
-  dressCode: "Casual",
+  place:     "Želetavská 1525/1",
+  area:      "Praha",
+  dressCode: "",
   note:      "Těšíme se na vás!",
   rsvpEmail: "diana.karasova@skoda-x.cz",   // kam půjde potvrzení účasti
   rsvpLabel: "Potvrdit účast"
@@ -124,7 +118,7 @@ const rows = [
   ["Začátek", EVENT.start],
   ["Kde", EVENT.area ? `${EVENT.place}, ${EVENT.area}` : EVENT.place],
   ["Dress code", EVENT.dressCode]
-];
+].filter(r => r[1]);
 $("details").innerHTML = rows.map(() =>
   `<div class="row"><small></small><strong></strong></div>`).join("");
 document.querySelectorAll("#details .row").forEach((el,i)=>{
@@ -158,7 +152,7 @@ $("ics").addEventListener("click", () => {
     `DTEND;TZID=Europe/Prague:${endStamp}`,
     `SUMMARY:${EVENT.title}`,
     `LOCATION:${EVENT.place}${EVENT.area ? ", " + EVENT.area : ""}`,
-    `DESCRIPTION:Dress code: ${EVENT.dressCode}`,
+    ...(EVENT.dressCode ? [`DESCRIPTION:Dress code: ${EVENT.dressCode}`] : []),
     "END:VEVENT","END:VCALENDAR"
   ].join("\r\n");
   const a = document.createElement("a");
